@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinop-Diwa: Intelektwalisasyon ng Wika at Katutubong Kaalaman</title>
+    <style>
+        :root {
+            --primary: #2d4739;
+            --secondary: #4c6b58;
+            --accent: #b86b35;
+            --bg: #f8f6f0;
+            --card: #ffffff;
+            --text: #2b2b2b;
+            --muted: #5a5a5a;
+            --border: #e0dcd3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
+        }
+
+        header p {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+        }
+
+        nav button {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: none;
+            border: 1px solid transparent;
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        nav button:hover {
+            background-color: #eef2ef;
+        }
+
+        nav button.active {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.25rem 4rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin: 1.25rem 0 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .method-box {
+            background-color: var(--bg);
+            border-left: 4px solid var(--accent);
+            padding: 1.25rem;
+            border-radius: 6px;
+        }
+
+        .method-box h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            font-family: system-ui, -apple-system, sans-serif;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--primary);
+            background-color: #ffffff;
+            color: var(--primary);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .knowledge-item {
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+
+        .knowledge-item:last-child {
+            border-bottom: none;
+        }
+
+        .tag {
+            font-family: system-ui, -apple-system, sans-serif;
+            display: inline-block;
+            background-color: #e6ede8;
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .glossary-entry {
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .glossary-entry strong {
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+
+        .print-btn {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 1.25rem;
+            display: inline-block;
+        }
+
+        .print-btn:hover {
+            opacity: 0.9;
+        }
+
+        ul.biblio {
+            padding-left: 1.5rem;
+        }
+
+        ul.biblio li {
+            margin-bottom: 0.85rem;
+            padding-left: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.85rem;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        @media print {
+            nav, .print-btn, footer {
+                display: none;
+            }
+            .page {
+                display: block !important;
+            }
+            body {
+                background: #ffffff;
+            }
+            .card {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>SINOP-DIWA</h1>
+    <p>Pagsisinop ng Katutubong Kaalaman at Metodolohiyang Pilipino Tungo sa Intelektwalisasyon ng Wika</p>
+</header>
+
+<nav>
+    <button class="nav-btn active" onclick="showPage('pahina1', this)">1. Panimula at Metodo</button>
+    <button class="nav-btn" onclick="showPage('pahina2', this)">2. Pagsisinop ng Kaalaman</button>
+    <button class="nav-btn" onclick="showPage('pahina3', this)">3. Write-Up at Proseso</button>
+    <button class="nav-btn" onclick="showPage('pahina4', this)">4. Talasalitaan at Sanggunian</button>
+</nav>
+
+<main>
+    <!-- PAHINA 1: TAHANAN AT PANIMULA -->
+    <section id="pahina1" class="page active">
+        <div class="card">
+            <h2>Panimula: Ang Wika Bilang Sisidlan ng Karunungan</h2>
+            <p>
+                Ang intelektwalisasyon ng wikang Filipino ay hindi lamang nakasalalay sa pagsasalin ng mga banyagang konsepto, kundi sa pagbabalik-loob at sistematiko nitong pagsisinop sa mga katutubo at lokal na kaalaman ng ating mga pamayanan. Sa pamamagitan ng digital na platapormang ito, itinatampok ang wika hindi lamang bilang midyum ng komunikasyon kundi bilang isang ganap na instrumento ng pagsusuri, teorya, at katutubong metodolohiya sa pananaliksik.
+            </p>
+            <p>
+                Ang proyektong <strong>Sinop-Diwa</strong> ay bunga ng pakikipamuhay at pakikinig sa karaniwang mamamayan. Binibigyang-diin dito na ang mga konsepto sa pang-araw-araw na pamumuhay, agrikultura, ekolohiya, at pakikipagkapwa ay nagtataglay ng sariling lohika at siyensya na matagal nang nakaukit sa ating katutubong bokabularyo.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Mga Katutubong Metodo ng Pananaliksik

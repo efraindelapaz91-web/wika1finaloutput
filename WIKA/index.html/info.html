@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinop-Diwa: Intelektwalisasyon ng Wika at Katutubong Kaalaman</title>
+    <style>
+        :root {
+            --primary: #2d4739;
+            --secondary: #4c6b58;
+            --accent: #b86b35;
+            --bg: #f8f6f0;
+            --card: #ffffff;
+            --text: #2b2b2b;
+            --muted: #5a5a5a;
+            --border: #e0dcd3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
+        }
+
+        header p {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+        }
+
+        nav button {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: none;
+            border: 1px solid transparent;
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        nav button:hover {
+            background-color: #eef2ef;
+        }
+
+        nav button.active {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.25rem 4rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin: 1.25rem 0 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .method-box {
+            background-color: var(--bg);
+            border-left: 4px solid var(--accent);
+            padding: 1.25rem;
+            border-radius: 6px;
+        }
+
+        .method-box h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            font-family: system-ui, -apple-system, sans-serif;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--primary);
+            background-color: #ffffff;
+            color: var(--primary);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .knowledge-item {
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+
+        .knowledge-item:last-child {
+            border-bottom: none;
+        }
+
+        .tag {
+            font-family: system-ui, -apple-system, sans-serif;
+            display: inline-block;
+            background-color: #e6ede8;
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .glossary-entry {
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .glossary-entry strong {
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+
+        .print-btn {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 1.25rem;
+            display: inline-block;
+        }
+
+        .print-btn:hover {
+            opacity: 0.9;
+        }
+
+        ul.biblio {
+            padding-left: 1.5rem;
+        }
+
+        ul.biblio li {
+            margin-bottom: 0.85rem;
+            padding-left: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.85rem;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        @media print {
+            nav, .print-btn, footer {
+                display: none;
+            }
+            .page {
+                display: block !important;
+            }
+            body {
+                background: #ffffff;
+            }
+            .card {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>SINOP-DIWA</h1>
+    <p>Pagsisinop ng Katutubong Kaalaman at Metodolohiyang Pilipino Tungo sa Intelektwalisasyon ng Wika</p>
+</header>
+
+<nav>
+    <button class="nav-btn active" onclick="showPage('pahina1', this)">1. Panimula at Metodo</button>
+    <button class="nav-btn" onclick="showPage('pahina2', this)">2. Pagsisinop ng Kaalaman</button>
+    <button class="nav-btn" onclick="showPage('pahina3', this)">3. Write-Up at Proseso</button>
+    <button class="nav-btn" onclick="showPage('pahina4', this)">4. Talasalitaan at Sanggunian</button>
+</nav>
+
+<main>
+    <!-- PAHINA 1: TAHANAN AT PANIMULA -->
+    <section id="pahina1" class="page active">
+        <div class="card">
+            <h2>Panimula: Ang Wika Bilang Sisidlan ng Karunungan</h2>
+            <p>
+                Ang intelektwalisasyon ng wikang Filipino ay hindi lamang nakasalalay sa pagsasalin ng mga banyagang konsepto, kundi sa pagbabalik-loob at sistematiko nitong pagsisinop sa mga katutubo at lokal na kaalaman ng ating mga pamayanan. Sa pamamagitan ng digital na platapormang ito, itinatampok ang wika hindi lamang bilang midyum ng komunikasyon kundi bilang isang ganap na instrumento ng pagsusuri, teorya, at katutubong metodolohiya sa pananaliksik.
+            </p>
+            <p>
+                Ang proyektong <strong>Sinop-Diwa</strong> ay bunga ng pakikipamuhay at pakikinig sa karaniwang mamamayan. Binibigyang-diin dito na ang mga konsepto sa pang-araw-araw na pamumuhay, agrikultura, ekolohiya, at pakikipagkapwa ay nagtataglay ng sariling lohika at siyensya na matagal nang nakaukit sa ating katutubong bokabularyo.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Mga Katutubong Metodo ng Pananaliksik</h2>
+            <p>
+                Bilang pagtalima sa diwa ng Sikolohiyang Pilipino at maka-Pilipinong pananaliksik, ginamit sa pagsisinop na ito ang mga pamamaraang likas at magaan sa kalooban ng mga kalahok:
+            </p>
+            <div class="grid-3">
+                <div class="method-box">
+                    <h4>Pakikipagkwentuhan</h4>
+                    <p>Isang malaya at impormal na palitan ng salaysay kung saan pantay ang mananaliksik at ang tagapagbahagi, na nagbibigay-daan sa mas malalim at tapat na paglalahad ng karanasan.</p>
+                </div>
+                <div class="method-box">
+                    <h4>Pagmamasid at Pakikiramdam</h4>
+                    <p>Maingat na pagtuon sa mga di-berbal na pahiwatig, kilos, at konteksto ng pamayanan upang maunawaan ang kahulugan ng mga gawain nang hindi nakakaabala sa natural na daloy ng buhay.</p>
+                </div>
+                <div class="method-box">
+                    <h4>Pagtatanong-tanong</h4>
+                    <p>Ang paglilinaw ng mga lokal na termino at kasanayan sa paraang magalang at nakabatay sa nakasanayang daloy ng usapan sa komunidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAHINA 2: PAGSISINOP NG LOKAL NA KAALAMAN -->
+    <section id="pahina2" class="page">
+        <div class="card">
+            <h2>Pagsisinop ng Lokal at Katutubong Kaalaman</h2>
+            <p>
+                Piliin ang kategorya sa ibaba upang suriin ang mga naitalang lokal na karunungan, katutubong salita, at ang kaakibat nitong praktikal at pilosopikal na kahulugan sa pamayanan.
+            </p>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="filterKnowledge('lahat', this)">Lahat ng Kategorya</button>
+                <button class="tab-btn" onclick="filterKnowledge('ekolohiya', this)">Ekolohiya at Panahon</button>
+                <button class="tab-btn" onclick="filterKnowledge('kapwa', this)">Pakikipagkapwa</button>
+                <button class="tab-btn" onclick="filterKnowledge('paghilom', this)">Katutubong Paghilom</button>
+            </div>
+
+            <div id="knowledge-list">
+                <div class="knowledge-item" data-category="ekolohiya">
+                    <span class="tag">Ekolohiya at Panahon</span>
+                    <h3>Pagbasa sa Pahiwatig ng Kalikasan (Hudyat ng Panahon)</h3>
+                    <p>
+                        Sa mga pamayanang agrikultural, ang pagbabago ng kulay ng ulap, paglipad ng mga ibon nang mababa, o ang paglabas ng mga langgam mula sa lupa ay ginagamit na batayan sa pagtatanim at pag-aani. Pinatutunayan nito ang mataas na antas ng empirikal na obserbasyon na nakaugat sa lokal na wika.
+                    </p>
+                </div>
+
+                <div class="knowledge-item" data-category="kapwa">
+                    <span class="tag">Pakikipagkapwa</span>
+                    <h3>Bayanihan at Damayan sa Panahon ng Krisis</h3>
+                    <p>
+                        Higit pa sa pisikal na pagtutulungan, ang konsepto ng damayan ay nagpapakita ng kolektibong pananagutan kung saan ang suliranin ng isang pamilya ay itinuturing na pasanin ng buong kapitbahayan nang walang hinihintay na kapalit.
+                    </p>
+                </div>
+
+                <div class="knowledge-item" data-category="paghilom">
+                    <span class="tag">Katutubong Paghilom</span>
+                    <h3>Hilot at Paggamit ng mga Halamang Gamot</h3>
+                    <p>
+                        Ang tradisyonal na kaalaman sa mga halamang gamot tulad ng lagundi, sambong, at yerba buena ay hindi lamang simpleng lunas kundi bahagi ng holistikong pagtingin sa ugnayan ng katawan, kalooban, at kapaligiran.
+                    </p>
+                </div>
+
+                <div class="knowledge-item" data-category="ekolohiya">
+                    <span class="tag">Ekolohiya at Panahon</span>
+                    <h3>Banaag at Kaingin na May Pag-iingat</h3>
+                    <p>
+                        Ang pagpapahinga ng lupa (fallow period) ay isang katutubong sistema ng konserbasyon na nagbibigay-pagkakataon sa kalikasan na manumbalik ang taba nito bago muling tamnan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAHINA 3: WRITE-UP AT PROSESO NG PAGLIKHA -->
+    <section id="pahina3" class="page">
+        <div class="card">
+            <button class="print-btn" onclick="window.print()">I-print o I-save Bilang PDF ang Write-Up</button>
+            <h2>Write-Up: Proseso ng Paglikha at Konteksto ng Pananaliksik</h2>
+            
+            <h3>1. Paglalarawan sa Piniling Anyo (Malikhaing Awtput)</h3>
+            <p>
+                Pinili ang anyong <strong>apat-na-pahinang interactive na website</strong> bilang alternatibong malikhaing awtput upang ipakita na ang wikang Filipino at ang mga katutubong kaalaman ay ganap na umaangkop sa makabagong teknolohiya at digital na espasyo. Sa halip na manatili lamang sa nakalimbag na papel, ang isang website ay nagbibigay ng pagkakataon sa mambabasa na aktibong makisangkot sa teksto sa pamamagitan ng paghahanap ng mga salita, pagsasala ng mga kategorya, at mas madaling pagbabahagi ng kaalaman sa mas malawak na publiko.
+            </p>
+            <p>
+                Ang disenyo ng plataporma ay gumamit ng mga kulay na hango sa kalikasan (luntian ng dahon, kayumanggi ng lupa, at malinis na puting papel) upang sumalamin sa ugnayan ng wika, lupa, at kultura. Ang bawat pahina ay maingat na binalangkas upang magsilbing tulay sa pagitan ng akademikong pagsusuri at ng buhay na karanasan ng komunidad.
+            </p>
+
+            <h3>2. Sariling Proseso ng Paglikha</h3>
+            <p>
+                Nagsimula ang proseso sa pagbabalik-tanaw sa mga naging pagsasanay sa klase hinggil sa pagsisinop ng wika. Sa unang yugto, isinagawa ang pagtatala ng mga katutubong termino at kasanayan mula sa pakikipagkwentuhan sa mga nakatatanda at kasapi ng lokal na pamayanan. Sa halip na gumamit ng mahigpit at nakabalangkas na talatanungan, pinairal ang pakikiramdam at malayang talakayan upang lumitaw ang likas na daloy ng kanilang wika.
+            </p>
+            <p>
+                Sa ikalawang yugto, sinuri at pinangkat ang mga nakalap na datos ayon sa tema: ekolohiya, pakikipagkapwa, at katutubong paghilom. Dito sinikap na bigyan ng katumbas na akademikong paliwanag ang bawat lokal na konsepto nang hindi nawawala ang orihinal nitong diwa. Sa huling yugto, isinalin ang mga teksto sa wikang HTML, CSS, at JavaScript upang makabuo ng isang gumaganang website na madaling ma-access sa anumang gadyet.
+            </p>
+
+            <h3>3. Karagdagang Konteksto at Mga Tala sa Pananaliksik (Research Notes)</h3>
+            <p>
+                Isang mahalagang natuklasan sa pananaliksik na ito ay ang malalim na pagkakaugnay ng bokabularyo at ekolohikal na kamalayan. Kapag nawawala ang isang katutubong salita, unti-unti ring nabubura ang kasanayan at pagpapahalaga sa kalikasang kaakibat nito. Halimbawa, ang iba't ibang katawagan sa uri ng hangin, ulan, at yugto ng paglaki ng palay ay patunay na ang ating mga ninuno ay may masinsinang sistema ng pag-uuri at pag-unawa sa kanilang kapaligiran.
+            </p>
+            <p>
+                Bukod dito, naging hamon sa pananaliksik ang paghahanap ng eksaktong katumbas sa Ingles ng ilang malalalim na konseptong Filipino tulad ng <em>pakikiramdam</em> at <em>kapwa</em>. Pinatutunayan nito ang tesis ng proyekto: na ang pinakamabisang paraan upang maintelektwalisa ang wikang Filipino ay ang paggamit mismo nito bilang pangunahing wika ng pag-iisip at paglikha ng teorya.
+            </p>
+        </div>
+    </section>
+
+    <!-- PAHINA 4: TALASALITAAN AT SANGGUNIAN -->
+    <section id="pahina4" class="page">
+        <div class="card">
+            <h2>Talasalitaan ng mga Katutubo at Metodolohikal na Termino</h2>
+            <p>Gamitin ang kahon sa ibaba upang maghanap ng partikular na termino o kahulugan.</p>
+            
+            <input type="text" id="glossarySearch" class="search-box" onkeyup="searchGlossary()" placeholder="Maghanap ng salita (hal. Pakikiramdam, Kapwa, Sinop)...">
+
+            <div id="glossaryList">
+                <div class="glossary-entry">
+                    <strong>Intelektwalisasyon ng Wika</strong>
+                    <p>Ang proseso ng pagpapaunlad sa isang wika upang magamit ito nang mabisa sa matataas na larangan ng karunungan tulad ng agham, pilosopiya, at pananaliksik.</p>
+                </div>
+                <div class="glossary-entry">
+                    <strong>Pakikiramdam</strong>
+                    <p>Isang katutubong kakayahan at metodo ng pananaliksik na nakabatay sa matalas na pagdama at pag-unawa sa damdamin at kalagayan ng kapwa.</p>
+                </div>
+                <div class="glossary-entry">
+                    <strong>Pakikipagkwentuhan</strong>
+                    <p>Paraan ng pangangalap ng datos sa pamamagitan ng impormal at bukas na pagbabahaginan ng mga kuwento at karanasan.</p>
+                </div>
+                <div class="glossary-entry">
+                    <strong>Pagsisinop</strong>
+                    <p>Ang maingat na pagtitipon, pag-aayos, at pag-iingat sa mga mahahalagang kaalaman at salita upang hindi mabaon sa limot.</p>
+                </div>
+                <div class="glossary-entry">
+                    <strong>Kapwa</strong>
+                    <p>Ang pagkilala sa sarili at sa iba bilang iisa, na siyang pundasyon ng etika at pakikipag-ugnayan sa lipunang Pilipino.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Mga Pangunahing Sanggunian</h2>
+            <ul class="biblio">
+                <li>Almario, V. S. (2015). <em>Pagpaplanong Wika at Filipino</em>. Komisyon sa Wikang Filipino.</li>
+                <li>Covar, P. R. (1998). <em>Larangan: Seminal Essays on Philippine Culture</em>. National Commission for Culture and the Arts.</li>
+                <li>Enriquez, V. G. (1992). <em>From Colonial to Liberation Psychology: The Philippine Experience</em>. University of the Philippines Press.</li>
+                <li>Pe-Pua, R. (2006). From Decolonizing Psychology to the Development of a Cross-Indigenous Perspective in Methodology: The Philippine Experience. Sa U. Kim, K. S. Yang, at K. K. Hwang (Mga Pat.), <em>Indigenous and Cultural Psychology</em> (mp. 109-137). Springer.</li>
+                <li>Salazar, Z. A. (1991). Ang Pantayong Pananaw Bilang Diskursong Pangkabihasnan. Sa V. V. Bautista at R. Pe-Pua (Mga Pat.), <em>Pilipinolohiya: Kasaysayan, Pilosopiya at Pananaliksik</em> (mp. 46-72). Kalikasan Press.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Sinop-Diwa | Malikhaing Awtput para sa Intelektwalisasyon ng Wikang Filipino</p>
+</footer>
+
+<script>
+    function showPage(pageId, btnElement) {
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.classList.remove('active'));
+
+        const navBtns = document.querySelectorAll('.nav-btn');
+        navBtns.forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(pageId).classList.add('active');
+        btnElement.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterKnowledge(category, btnElement) {
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+
+        const items = document.querySelectorAll('.knowledge-item');
+        items.forEach(item => {
+            if (category === 'lahat' || item.getAttribute('data-category') === category) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+
+    function searchGlossary() {
+        const input = document.getElementById('glossarySearch').value.toLowerCase();
+        const entries = document.querySelectorAll('.glossary-entry');
+
+        entries.forEach(entry => {
+            const text = entry.textContent.toLowerCase();
+            if (text.includes(input)) {
+                entry.style.display = 'block';
+            } else {
+                entry.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
